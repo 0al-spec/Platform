@@ -69,13 +69,17 @@ SPECSPACE_PRODUCT_WORKSPACE_ARTIFACT_BASE_URL=team-decision-log=https://specgrap
 ```
 
 If `SPECSPACE_PRODUCT_WORKSPACE_ARTIFACT_BASE_URL` is omitted, Platform renders
-the tracked Team Decision Log and Hosted Operation Canary routes with derived
-product artifact bases:
+the tracked product routes with derived artifact bases:
 
 ```text
 https://specgraph.tech/workspaces/team-decision-log
 https://specgraph.tech/workspaces/hosted-operation-canary
+https://specgraph.tech/workspaces/gitview
+https://specgraph.tech/workspaces/zeusus
 ```
+
+The public Zeusus read-only specification workspace is available at
+`/zeusus` once its static snapshot is published.
 
 The root SpecGraph showcase continues to use `SPECSPACE_ARTIFACT_BASE_URL`.
 The product route consumes its artifact base through a product workspace
