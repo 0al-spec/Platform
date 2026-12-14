@@ -23,7 +23,8 @@
   "product_workspace_artifact_base_urls": {
     "gitview": "https://specgraph.tech/workspaces/gitview",
     "hosted-operation-canary": "https://specgraph.tech/workspaces/hosted-operation-canary",
-    "team-decision-log": "https://specgraph.tech/workspaces/team-decision-log"
+    "team-decision-log": "https://specgraph.tech/workspaces/team-decision-log",
+    "zeusus": "https://specgraph.tech/workspaces/zeusus"
   },
   "readme": "README.md",
   "release_commit": "2f6fb13511d073ab791bca02dd58517611699768",
