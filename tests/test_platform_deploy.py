@@ -2497,23 +2497,10 @@ class PlatformDeployTests(unittest.TestCase):
             publish_script,
         )
         self.assertIn(
-            '"$raw_product_workspace_artifact_base_url" != *=*',
+            'if [[ -n "$raw_product_workspace_artifact_base_url" ]]; then',
             publish_script,
         )
-        self.assertIn(
-            'default_team_decision_log_artifact_base_url="'
-            '${artifact_base_url%/}/workspaces/team-decision-log"',
-            publish_script,
-        )
-        self.assertIn(
-            'default_hosted_operation_canary_artifact_base_url="'
-            '${artifact_base_url%/}/workspaces/hosted-operation-canary"',
-            publish_script,
-        )
-        self.assertIn(
-            '"hosted-operation-canary=$default_hosted_operation_canary_artifact_base_url"',
-            publish_script,
-        )
+        self.assertNotIn("/workspaces/", publish_script)
         self.assertIn("hosted_managed_execution_enabled:", workflow)
         self.assertIn("hosted_managed_bounded_canary_enabled:", workflow)
         self.assertIn("hosted_managed_external_state_enabled:", workflow)

@@ -6,25 +6,10 @@ deploy_branch="${PLATFORM_TIMEWEB_DEPLOY_BRANCH:-timeweb-deploy}"
 remote="${PLATFORM_TIMEWEB_DEPLOY_REMOTE:-origin}"
 release_commit="${PLATFORM_RELEASE_COMMIT:-$(git rev-parse HEAD 2>/dev/null || echo unknown)}"
 artifact_base_url="${TIMEWEB_REQUIRED_ARTIFACT_BASE_URL:-https://specgraph.tech}"
-default_team_decision_log_artifact_base_url="${artifact_base_url%/}/workspaces/team-decision-log"
-default_hosted_operation_canary_artifact_base_url="${artifact_base_url%/}/workspaces/hosted-operation-canary"
 raw_product_workspace_artifact_base_url="${TIMEWEB_REQUIRED_PRODUCT_WORKSPACE_ARTIFACT_BASE_URL:-${TIMEWEB_REQUIRED_TEAM_DECISION_LOG_ARTIFACT_BASE_URL:-}}"
 product_workspace_artifact_base_url_args=()
-if [[ -z "$raw_product_workspace_artifact_base_url" ]]; then
-  product_workspace_artifact_base_url_args+=(
-    --product-workspace-artifact-base-url
-    "team-decision-log=$default_team_decision_log_artifact_base_url"
-    --product-workspace-artifact-base-url
-    "hosted-operation-canary=$default_hosted_operation_canary_artifact_base_url"
-    --product-workspace-artifact-base-url
-    "gitview=${artifact_base_url%/}/workspaces/gitview"
-  )
-elif [[ "$raw_product_workspace_artifact_base_url" != *=* && "${raw_product_workspace_artifact_base_url%/}" == "${artifact_base_url%/}" ]]; then
-  product_workspace_artifact_base_url_args+=(
-    --product-workspace-artifact-base-url
-    "$default_team_decision_log_artifact_base_url"
-  )
-else
+# With no override, the validator uses the same defaults as the renderer.
+if [[ -n "$raw_product_workspace_artifact_base_url" ]]; then
   product_workspace_artifact_base_url_args+=(
     --product-workspace-artifact-base-url
     "$raw_product_workspace_artifact_base_url"
