@@ -2,18 +2,18 @@ name: specspace
 
 services:
   app:
-    image: "ghcr.io/0al-spec/specspace-ui@sha256:da7e2674e16c14879a23b513fdcbcf310cea985563c9c112302122f254284458"
+    image: "ghcr.io/0al-spec/specspace-ui@sha256:3597dc230523a838622f6395beb072f4907f5a3d84403e6abf4ee64562c159c6"
     ports:
       - "8080:80"
     depends_on:
       - specspace-api
 
   specspace-api:
-    image: "ghcr.io/0al-spec/specspace-api@sha256:b1ebc0e8acd291ceb4ed8227e4cc201b31fcc9457c75be578de0c80ebbc6d7e6"
+    image: "ghcr.io/0al-spec/specspace-api@sha256:897d221d6b2ed247ff8cf20a9dca3037100baba94fbb753c4057c04e51b48bea"
     environment:
-      SPECSPACE_API_IMAGE_REF: "ghcr.io/0al-spec/specspace-api@sha256:b1ebc0e8acd291ceb4ed8227e4cc201b31fcc9457c75be578de0c80ebbc6d7e6"
-      SPECSPACE_UI_IMAGE_REF: "ghcr.io/0al-spec/specspace-ui@sha256:da7e2674e16c14879a23b513fdcbcf310cea985563c9c112302122f254284458"
-      SPECSPACE_RELEASE_COMMIT: "2f6fb13511d073ab791bca02dd58517611699768"
+      SPECSPACE_API_IMAGE_REF: "ghcr.io/0al-spec/specspace-api@sha256:897d221d6b2ed247ff8cf20a9dca3037100baba94fbb753c4057c04e51b48bea"
+      SPECSPACE_UI_IMAGE_REF: "ghcr.io/0al-spec/specspace-ui@sha256:3597dc230523a838622f6395beb072f4907f5a3d84403e6abf4ee64562c159c6"
+      SPECSPACE_RELEASE_COMMIT: "9dbed3c5208709cab800a57dc71907dde793f3d0"
       SPECSPACE_HYPERPROMPT_HTTP_COMPILE_ENABLED: "true"
       SPECSPACE_HYPERPROMPT_WORK_DIR: "/tmp"
       SPECSPACE_HYPERPROMPT_COMPILE_TIMEOUT_SECONDS: "60"

@@ -27,8 +27,8 @@
     "zeusus": "https://specgraph.tech/workspaces/zeusus"
   },
   "readme": "README.md",
-  "release_commit": "2f6fb13511d073ab791bca02dd58517611699768",
-  "release_created_at": "2026-11-09T17:19:01Z",
+  "release_commit": "9dbed3c5208709cab800a57dc71907dde793f3d0",
+  "release_created_at": "2026-12-14T08:42:13Z",
   "required_runtime_environment_variables": [
     "SPECSPACE_OPERATOR_AUTH_PASSWORD",
     "SPECSPACE_HOSTED_MANAGED_EXECUTOR_TOKEN",
@@ -36,9 +36,9 @@
   ],
   "schema_version": 1,
   "specpm_registry_url": "https://specpm.dev",
-  "specspace_api_image_ref": "ghcr.io/0al-spec/specspace-api@sha256:b1ebc0e8acd291ceb4ed8227e4cc201b31fcc9457c75be578de0c80ebbc6d7e6",
+  "specspace_api_image_ref": "ghcr.io/0al-spec/specspace-api@sha256:897d221d6b2ed247ff8cf20a9dca3037100baba94fbb753c4057c04e51b48bea",
   "specspace_external_state_enabled": true,
   "specspace_external_state_url": "https://managed.specgraph.tech/specspace-state",
   "specspace_state_profile": "external_postgresql",
-  "specspace_ui_image_ref": "ghcr.io/0al-spec/specspace-ui@sha256:da7e2674e16c14879a23b513fdcbcf310cea985563c9c112302122f254284458"
+  "specspace_ui_image_ref": "ghcr.io/0al-spec/specspace-ui@sha256:3597dc230523a838622f6395beb072f4907f5a3d84403e6abf4ee64562c159c6"
 }
